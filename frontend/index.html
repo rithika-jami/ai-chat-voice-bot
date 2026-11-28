@@ -16,6 +16,8 @@
 
     <button id="voiceBtn" type="button">🎤 Speak</button>
     <script>
+        let chatHistory = [];
+
         function addMessage(text) {
             document.getElementById("log").innerHTML += "<p>" + text + "</p>";
         }
@@ -42,12 +44,19 @@
                 const response = await fetch("http://127.0.0.1:8000/chat", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ text: text })
+                    body: JSON.stringify({
+                        text: text,
+                        history: chatHistory
+                    })
                 });
 
                 const data = await response.json();
+
                 addMessage("Bot: " + data.reply);
                 speakText(data.reply);
+
+                chatHistory.push({ role: "user", text: text });
+                chatHistory.push({ role: "model", text: data.reply });
             } catch (error) {
                 addMessage("Error: Could not connect to the chatbot server.");
                 console.error(error);
