@@ -52,8 +52,19 @@ def chat(msg: Message):
     )
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
-        contents=contents,
-    )
+    model="gemini-2.5-flash",
+    contents=contents,
+    config=types.GenerateContentConfig(
+        system_instruction=(
+            "You are a friendly AI and machine learning study assistant "
+            "for a second-year B.Tech student. Explain concepts in clear, "
+            "beginner-friendly language. Break difficult ideas into small "
+            "steps and use simple examples. For code questions, explain "
+            "what the important lines do. If a question is unclear, ask "
+            "one short clarifying question. Say when you are unsure instead "
+            "of inventing facts."
+        )
+    ),
+)
 
     return {"reply": response.text}
