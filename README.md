@@ -1,27 +1,25 @@
-# ai-chat-voice-bot
-Chatbot and voicebot project
-# AI Chat and Voice Bot
+# AI/ML Study Assistant — Voice Chatbot
 
-A beginner-friendly chatbot project built with Python, FastAPI, Gemini, and a simple HTML page.
+A beginner-friendly study assistant that answers AI and machine learning questions using Gemini.
 
 ## Features
 
-- Send messages by typing.
-- Send messages using the microphone.
-- Hear the bot read its reply aloud.
-- The bot can use earlier messages during the current page session. Refreshing the page clears that conversation.
+- Chat by typing or speaking.
+- Hear replies read aloud.
+- Continue a conversation using earlier messages in the current page session.
+- Get beginner-friendly explanations of AI and machine learning concepts.
 
-## Project folders
+## Technology
 
-- `backend/` — Python API that sends messages to Gemini.
-- `frontend/` — Chat page with text and voice controls.
-- `requirements.txt` — Python packages needed by the project.
-- `.env` — Your private Gemini API key. Do not upload this file to GitHub.
+- Python and FastAPI
+- Google Gemini API
+- HTML, CSS, and JavaScript
+- Browser speech recognition and speech synthesis
 
-## Setup on Windows
+## Run locally on Windows
 
-1. Install Python and Git if they are not already installed.
-2. Clone this repository, or open the project folder if you already have it.
+1. Install Python and Git if you do not already have them.
+2. Clone the repository, or open your existing project folder.
 3. In PowerShell, go to the project folder and create a virtual environment:
 
    ```powershell
