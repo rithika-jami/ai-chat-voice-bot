@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Bot</title>
+</head>
+
+<body>
+    <h2>My Chat Bot</h2>
+
+    <div id="log"></div>
+
+    <input id="box" placeholder="Type your message..." />
+
+    <button id="sendBtn">Send</button>
+
+    <button id="voiceBtn" type="button">🎤 Speak</button>
+    <script>
+        function addMessage(text) {
+            document.getElementById("log").innerHTML += "<p>" + text + "</p>";
+        }
+
+        function speakText(text) {
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = "en-IN";
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        }
+
+        async function sendMessage() {
+            const box = document.getElementById("box");
+            const text = box.value.trim();
+
+            if (text === "") {
+                return;
+            }
+
+            addMessage("You: " + text);
+            box.value = "";
+
+            try {
+                const response = await fetch("http://127.0.0.1:8000/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ text: text })
+                });
+
+                const data = await response.json();
+                addMessage("Bot: " + data.reply);
+                speakText(data.reply);
+            } catch (error) {
+                addMessage("Error: Could not connect to the chatbot server.");
+                console.error(error);
+            }
+        }
+
+        document.getElementById("sendBtn").onclick = sendMessage;
+
+        const SpeechRecognition =
+            window.SpeechRecognition || window.webkitSpeechRecognition;
+        const voiceBtn = document.getElementById("voiceBtn");
+
+        if (!SpeechRecognition) {
+            voiceBtn.disabled = true;
+            voiceBtn.textContent = "Voice input not supported";
+        } else {
+            const recognition = new SpeechRecognition();
+            recognition.lang = "en-IN";
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            voiceBtn.onclick = function () {
+                voiceBtn.disabled = true;
+                voiceBtn.textContent = "Listening...";
+                recognition.start();
+            };
+
+            recognition.onresult = function (event) {
+                document.getElementById("box").value =
+                    event.results[0][0].transcript;
+                sendMessage();
+            };
+
+            recognition.onerror = function (event) {
+                addMessage("Voice input error: " + event.error);
+            };
+
+            recognition.onend = function () {
+                voiceBtn.disabled = false;
+                voiceBtn.textContent = "🎤 Speak";
+            };
+        }
+    </script>
+
+</body>
+
+</html>
